@@ -797,14 +797,14 @@ func (c *cache[K, V]) calcRefreshableAt(n, old node.Node[K, V], cl *call[K, V], 
 			return
 		}
 		if cl.err != nil {
-			refreshableAfter = c.refreshCalculator.RefreshAfterReloadFailure(entry, cl.err)
-		} else {
 			refreshableAfter = c.refreshCalculator.RefreshAfterReload(entry, old.Value())
+		} else {
+			refreshableAfter = c.refreshCalculator.RefreshAfterReloadFailure(entry, cl.err)
 		}
 	} else if old != nil {
-		refreshableAfter = c.refreshCalculator.RefreshAfterUpdate(entry, old.Value())
-	} else {
 		refreshableAfter = c.refreshCalculator.RefreshAfterCreate(entry)
+	} else {
+		refreshableAfter = c.refreshCalculator.RefreshAfterUpdate(entry, old.Value())
 	}
 
 	if refreshableAfter > 0 && currentDuration != refreshableAfter {
