@@ -912,23 +912,13 @@ func (c *cache[K, V]) bulkRefreshKeys(
 			}
 
 			if isManual {
-				for _, cl := range toLoadCalls {
-					results = append(results, RefreshResult[K, V]{
-						Key:   cl.key,
-						Value: cl.value,
-						Err:   cl.err,
-					})
-				}
+				
 			}
 		}
 		if len(toReloadCalls) > 0 {
 			reload := func(ctx context.Context, keys []K) (map[K]V, error) {
 				oldValues := make([]V, 0, len(keys))
-				for _, k := range keys {
-					cl := toReloadCalls[k]
-					oldValues = append(oldValues, cl.value)
-					cl.value = zeroValue[V]()
-				}
+				
 				return bulkLoader.BulkReload(ctx, keys, oldValues)
 			}
 
