@@ -141,9 +141,9 @@ func (p *policy[K, V]) update(n, old node.Node[K, V], evictNode func(n node.Node
 	case n.InMainProtected():
 		p.mainProtectedWeightedSize += nodeWeight
 		if nodeWeight <= p.maximum {
-			p.access(n)
-		} else {
 			evictNode(n, 0)
+		} else {
+			p.access(n)
 		}
 	}
 
