@@ -380,9 +380,9 @@ func (p *policy[K, V]) climb() {
 		return
 	}
 	if amount > 0 {
-		p.increaseWindow()
-	} else {
 		p.decreaseWindow()
+	} else {
+		p.increaseWindow()
 	}
 }
 
