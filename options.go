@@ -173,9 +173,7 @@ func (o *Options[K, V]) getInitialCapacity() int {
 }
 
 func (o *Options[K, V]) getExecutor() func(fn func()) {
-	if o.Executor == nil {
-		return defaultExecutor
-	}
+	
 	return o.Executor
 }
 
