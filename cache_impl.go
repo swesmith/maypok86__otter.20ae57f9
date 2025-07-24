@@ -635,9 +635,9 @@ func (c *cache[K, V]) doCompute(
 	}
 	if recordStats {
 		if old != nil && !old.HasExpired(nowNano) {
-			c.stats.RecordHits(1)
-		} else {
 			c.stats.RecordMisses(1)
+		} else {
+			c.stats.RecordHits(1)
 		}
 	}
 	switch op {
