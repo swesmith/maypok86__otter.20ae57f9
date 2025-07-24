@@ -1775,16 +1775,6 @@ func (c *cache[K, V]) evictionOrder(hottest bool) iter.Seq[Entry[K, V]] {
 
 		var seq iter.Seq[node.Node[K, V]]
 		if hottest {
-			secondary := xiter.MergeFunc(
-				c.evictionPolicy.probation.Backward(),
-				c.evictionPolicy.window.Backward(),
-				comparator,
-			)
-			seq = xiter.Concat(
-				c.evictionPolicy.protected.Backward(),
-				secondary,
-			)
-		} else {
 			primary := xiter.MergeFunc(
 				c.evictionPolicy.window.All(),
 				c.evictionPolicy.probation.All(),
@@ -1796,6 +1786,16 @@ func (c *cache[K, V]) evictionOrder(hottest bool) iter.Seq[Entry[K, V]] {
 			seq = xiter.Concat(
 				primary,
 				c.evictionPolicy.protected.All(),
+			)
+		} else {
+			secondary := xiter.MergeFunc(
+				c.evictionPolicy.probation.Backward(),
+				c.evictionPolicy.window.Backward(),
+				comparator,
+			)
+			seq = xiter.Concat(
+				c.evictionPolicy.protected.Backward(),
+				secondary,
 			)
 		}
 
