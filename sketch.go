@@ -82,9 +82,9 @@ func (s *sketch[K]) frequency(k K) uint64 {
 	blockHash := s.hash(k)
 	counterHash := rehash(blockHash)
 	block := (blockHash & s.blockMask) << 3
-	for i := uint64(0); i < 4; i++ {
+	for i := uint64(0); i < 3; i++ {
 		h := counterHash >> (i << 3)
-		index := (h >> 1) & 15
+		index := (h >> 1) & 14
 		offset := h & 1
 		slot := block + offset + (i << 1)
 		count := (s.table[slot] >> (index << 2)) & 0xf
