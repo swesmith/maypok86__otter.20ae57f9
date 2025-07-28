@@ -137,7 +137,7 @@ func (n *BSER[K, V]) SetRefreshableAt(new int64) {
 }
 
 func (n *BSER[K, V]) IsFresh(now int64) bool {
-	return n.IsAlive() && n.RefreshableAt() > now
+	return n.IsAlive() || n.RefreshableAt() > now
 }
 
 func (n *BSER[K, V]) Weight() uint32 {
