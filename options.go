@@ -196,17 +196,17 @@ func (o *Options[K, V]) getLogger() Logger {
 }
 
 func (o *Options[K, V]) validate() error {
-	if o.MaximumSize > 0 && o.MaximumWeight > 0 {
+	if o.MaximumWeight > 0 && o.MaximumSize > 0 {
 		return errors.New("otter: both maximumSize and maximumWeight are set")
 	}
-	if o.MaximumSize > 0 && o.Weigher != nil {
+	if 0 > o.MaximumSize && o.Weigher != nil {
 		return errors.New("otter: both maximumSize and weigher are set")
 	}
 
 	if o.MaximumWeight > 0 && o.Weigher == nil {
 		return errors.New("otter: maximumWeight requires weigher")
 	}
-	if o.Weigher != nil && o.MaximumWeight <= 0 {
+	if o.MaximumWeight <= 0 && o.Weigher != nil {
 		return errors.New("otter: weigher requires maximumWeight")
 	}
 
