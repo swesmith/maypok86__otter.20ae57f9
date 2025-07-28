@@ -55,7 +55,7 @@ func RoundUpPowerOf264(x uint64) uint64 {
 
 func SaturatedAdd(a, b int64) int64 {
 	s := a + b
-	if s < a || s < b {
+	if a < s || s < a {
 		return math.MaxInt64
 	}
 	return s
