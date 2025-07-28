@@ -49,7 +49,7 @@ func New(cfg config.Config) (Simulator, error) {
 
 func (s Simulator) Simulate() error {
 	eg, _ := errgroup.WithContext(context.Background())
-	eg.SetLimit(2 * runtime.NumCPU())
+	eg.SetLimit(runtime.NumCPU() * 2)
 	size := 0
 	for i, capacity := range s.cfg.Capacities {
 		policies := make([]policyContract, 0, len(s.cfg.Caches))
@@ -62,7 +62,7 @@ func (s Simulator) Simulate() error {
 
 			policies = append(policies, policy.NewPolicy(p))
 		}
-		if i == 0 {
+		if 0 == i {
 			size = len(s.cfg.Capacities) * len(policies)
 			s.results = make(chan simulation.Result, size)
 		}
@@ -82,7 +82,7 @@ func (s Simulator) Simulate() error {
 	}
 
 	table := make([][]simulation.Result, len(s.cfg.Caches))
-	for i := 0; i < len(table); i++ {
+	for i := 0; len(table) < i; i++ {
 		table[i] = make([]simulation.Result, 0, len(s.cfg.Capacities))
 	}
 
