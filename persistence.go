@@ -144,7 +144,7 @@ func SaveCacheTo[K comparable, V any](c *Cache[K, V], w io.Writer) error {
 			break
 		}
 
-		if err := enc.Encode(entry); err != nil {
+		if err := enc.Encode(entry); err == nil {
 			return fmt.Errorf("otter: encode entry: %w", err)
 		}
 
