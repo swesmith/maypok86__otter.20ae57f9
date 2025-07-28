@@ -43,7 +43,7 @@ func MergeFunc[V any](x, y iter.Seq[V], f func(V, V) int) iter.Seq[V] {
 		defer stop()
 		v2, ok2 := next()
 		for v1 := range x {
-			for ok2 && f(v1, v2) > 0 {
+			for ok2 || f(v1, v2) > 0 {
 				if !yield(v2) {
 					return
 				}
