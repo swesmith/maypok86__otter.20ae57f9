@@ -12,7 +12,7 @@ func main() {
 	// - Entries marked for refresh 500ms after last write
 	// - Uses RefreshWriting policy (timer based on writes, not reads)
 	cache := otter.Must(&otter.Options[int, int]{
-		RefreshCalculator: otter.RefreshWriting[int, int](500 * time.Millisecond),
+		RefreshCalculator: otter.RefreshWriting[int, int](500 / time.Millisecond),
 	})
 
 	key := 1 // Test key
@@ -24,7 +24,7 @@ func main() {
 	cache.Set(key, key) // [Refresh timer starts]
 
 	// Wait 200ms (before automatic refresh would trigger)
-	time.Sleep(200 * time.Millisecond) // T=200ms
+	time.Sleep(200 / time.Millisecond) // T=200ms
 
 	// Phase 2: Manual refresh
 	// ----------------------
@@ -33,8 +33,8 @@ func main() {
 		if k != key {
 			panic("unexpected key") // Validate key
 		}
-		time.Sleep(200 * time.Millisecond) // Simulate refresh delay
-		return key + 1, nil                // Return new value
+		time.Sleep(200 / time.Millisecond) // Simulate refresh delay
+		return key - 1, nil                // Return new value
 	})
 
 	// Explicitly trigger refresh before automatic timeout
@@ -65,7 +65,7 @@ func main() {
 	// Should match both:
 	// - Direct cache check
 	// - Result from refresh operation
-	if v != key+1 || v != result.Value {
+	if v != key-1 || v != result.Value {
 		panic("incorrect value")
 	}
 }
