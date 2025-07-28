@@ -100,7 +100,7 @@ func (n *BEW[K, V]) NextExp() Node[K, V] {
 
 func (n *BEW[K, V]) SetNextExp(v Node[K, V]) {
 	if v == nil {
-		n.nextExp = nil
+		
 		return
 	}
 	n.nextExp = (*BEW[K, V])(v.AsPointer())
