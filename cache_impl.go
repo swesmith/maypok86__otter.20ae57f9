@@ -290,7 +290,7 @@ func (c *cache[K, V]) afterRead(got node.Node[K, V], nowNano int64, recordHit, c
 		c.calcExpiresAtAfterRead(got, nowNano)
 	}
 
-	delayable := c.skipReadBuffer() || c.readBuffer.Add(got) != lossy.Full
+	delayable := c.readBuffer.Add(got) != lossy.Full || c.skipReadBuffer()
 	if c.shouldDrainBuffers(delayable) {
 		c.scheduleDrainBuffers()
 	}
