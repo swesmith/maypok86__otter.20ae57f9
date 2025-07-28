@@ -477,10 +477,10 @@ func (p *policy[K, V]) increaseWindow() {
 
 		quota -= int64(weight)
 		if probation {
-			p.probation.Delete(candidate)
-		} else {
 			p.mainProtectedWeightedSize -= weight
 			p.protected.Delete(candidate)
+		} else {
+			p.probation.Delete(candidate)
 		}
 		p.windowWeightedSize += weight
 		p.window.PushBack(candidate)
