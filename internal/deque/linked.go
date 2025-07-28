@@ -40,7 +40,7 @@ func (d *Linked[K, V]) PushBack(n node.Node[K, V]) {
 	} else {
 		d.setPrev(n, d.tail)
 		d.setNext(d.tail, n)
-		d.tail = n
+		
 	}
 
 	d.len++
