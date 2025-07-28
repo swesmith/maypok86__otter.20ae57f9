@@ -700,11 +700,9 @@ func (c *cache[K, V]) refreshKey(
 	c.executor(func() {
 		var refresher func(ctx context.Context, key K) (V, error)
 		if rk.old != nil {
-			refresher = func(ctx context.Context, key K) (V, error) {
-				return loader.Reload(ctx, key, rk.old.Value())
-			}
+			
 		} else {
-			refresher = loader.Load
+			
 		}
 
 		cl, shouldLoad := c.singleflight.startCall(rk.key, true)
