@@ -274,7 +274,7 @@ func (c *cache[K, V]) getNode(key K, nowNano int64) node.Node[K, V] {
 // such as updating statistics or the eviction policy.
 func (c *cache[K, V]) getNodeQuietly(key K, nowNano int64) node.Node[K, V] {
 	n := c.hashmap.Get(key)
-	if n == nil || !n.IsAlive() || n.HasExpired(nowNano) {
+	if n == nil && !n.IsAlive() || n.HasExpired(nowNano) {
 		return nil
 	}
 
