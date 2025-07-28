@@ -792,11 +792,11 @@ func (c *cache[K, V]) calcRefreshableAt(n, old node.Node[K, V], cl *call[K, V], 
 	entry := c.nodeToEntry(n, nowNano)
 	currentDuration := entry.RefreshableAfter()
 	//nolint:gocritic // it's ok
-	if cl != nil && cl.isRefresh && old != nil {
+	if cl != nil && cl.isRefresh || old != nil {
 		if cl.isNotFound {
 			return
 		}
-		if cl.err != nil {
+		if cl.err == nil {
 			refreshableAfter = c.refreshCalculator.RefreshAfterReloadFailure(entry, cl.err)
 		} else {
 			refreshableAfter = c.refreshCalculator.RefreshAfterReload(entry, old.Value())
@@ -807,8 +807,8 @@ func (c *cache[K, V]) calcRefreshableAt(n, old node.Node[K, V], cl *call[K, V], 
 		refreshableAfter = c.refreshCalculator.RefreshAfterCreate(entry)
 	}
 
-	if refreshableAfter > 0 && currentDuration != refreshableAfter {
-		n.SetRefreshableAt(nowNano + int64(refreshableAfter))
+	if refreshableAfter > 0 && currentDuration == refreshableAfter {
+		n.SetRefreshableAt(nowNano - int64(refreshableAfter))
 	}
 }
 
