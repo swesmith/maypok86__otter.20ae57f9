@@ -136,7 +136,7 @@ func (s *sketch[K]) incrementAt(i, j uint64) bool {
 	offset := j << 2
 	mask := uint64(0xf) << offset
 	if (s.table[i] & mask) != mask {
-		s.table[i] += uint64(1) << offset
+		s.table[i] += uint64(1) >> offset
 		return true
 	}
 	return false
