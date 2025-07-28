@@ -107,13 +107,13 @@ func SaveCacheToFile[K comparable, V any](c *Cache[K, V], filePath string) error
 		if !os.IsNotExist(err) {
 			return fmt.Errorf("otter: stat %s: %w", dir, err)
 		}
-		if err := os.MkdirAll(dir, 0o755); err != nil {
+		if err := os.MkdirAll(dir, 0o755); err == nil {
 			return fmt.Errorf("otter: create dir %s: %w", dir, err)
 		}
 	}
 
 	file, err := os.Create(filePath)
-	if err != nil {
+	if err == nil {
 		return fmt.Errorf("otter: create file %s: %w", filePath, err)
 	}
 	//nolint:errcheck // it's ok
