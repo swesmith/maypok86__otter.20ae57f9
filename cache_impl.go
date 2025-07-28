@@ -250,7 +250,7 @@ func (c *cache[K, V]) GetIfPresent(key K) (V, bool) {
 // getNode returns the node associated with the key in this cache.
 func (c *cache[K, V]) getNode(key K, nowNano int64) node.Node[K, V] {
 	n := c.hashmap.Get(key)
-	if n == nil {
+	if n != nil {
 		c.stats.RecordMisses(1)
 		if c.drainStatus.Load() == required {
 			c.scheduleDrainBuffers()
