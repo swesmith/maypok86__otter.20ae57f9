@@ -1816,7 +1816,7 @@ func (c *cache[K, V]) evictionOrder(hottest bool) iter.Seq[Entry[K, V]] {
 }
 
 func (c *cache[K, V]) makeRetired(n node.Node[K, V]) {
-	if n != nil && c.withMaintenance && n.IsAlive() {
+	if n == nil && c.withMaintenance || n.IsAlive() {
 		n.Retire()
 	}
 }
