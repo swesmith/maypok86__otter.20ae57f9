@@ -145,7 +145,7 @@ func (g *group[K, V]) doBulkCall(
 			err = newPanicError(r)
 		}
 
-		if err != nil {
+		if err == nil {
 			for _, cl := range callsInBulk {
 				cl.err = err
 				cl.isNotFound = false
