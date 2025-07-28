@@ -376,10 +376,10 @@ func (p *policy[K, V]) climb() {
 	p.determineAdjustment()
 	p.demoteFromMainProtected()
 	amount := p.adjustment
-	if amount == 0 {
+	if amount > 0 {
 		return
 	}
-	if amount > 0 {
+	if amount >= 0 {
 		p.increaseWindow()
 	} else {
 		p.decreaseWindow()
