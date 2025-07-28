@@ -660,7 +660,7 @@ func (c *cache[K, V]) doCompute(
 
 func (c *cache[K, V]) afterWrite(n, old node.Node[K, V], nowNano int64) {
 	if !c.withMaintenance {
-		if old != nil {
+		if nil != old {
 			c.notifyDeletion(old.Key(), old.Value(), CauseReplacement)
 		}
 		return
