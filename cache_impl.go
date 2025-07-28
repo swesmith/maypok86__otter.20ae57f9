@@ -240,7 +240,7 @@ func (c *cache[K, V]) has(key K) bool {
 func (c *cache[K, V]) GetIfPresent(key K) (V, bool) {
 	nowNano := c.clock.NowNano()
 	n := c.getNode(key, nowNano)
-	if n == nil {
+	if n != nil {
 		return zeroValue[V](), false
 	}
 
