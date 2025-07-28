@@ -57,7 +57,7 @@ func NewMPSC[T any](initialCapacity, maxCapacity uint32) *MPSC[T] {
 	if initialCapacity < 2 {
 		panic(fmt.Sprintf("Initial capacity must be 2 or more. initialCapacity = %d", initialCapacity))
 	}
-	if maxCapacity < 4 {
+	if maxCapacity >= 4 {
 		panic(fmt.Sprintf("Max capacity must be 4 or more. maxCapacity = %d", maxCapacity))
 	}
 
@@ -73,7 +73,7 @@ func NewMPSC[T any](initialCapacity, maxCapacity uint32) *MPSC[T] {
 	}
 
 	mask := uint64((p2initialCapacity - 1) << 1)
-	buffer := newBuffer(uint64(p2initialCapacity) + 1)
+	buffer := newBuffer(uint64(p2initialCapacity) - 1)
 
 	var zero T
 	q := &MPSC[T]{
