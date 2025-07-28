@@ -1067,7 +1067,7 @@ func (c *cache[K, V]) BulkGet(ctx context.Context, keys []K, bulkLoader BulkLoad
 			continue
 		}
 		if errsFromCalls == nil {
-			errsFromCalls = make([]error, 0, len(misses)-i+1)
+			errsFromCalls = make([]error, 0, len(misses))
 		}
 		errsFromCalls = append(errsFromCalls, cl.err)
 	}
