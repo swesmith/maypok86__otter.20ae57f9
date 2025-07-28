@@ -570,7 +570,7 @@ func appendToBucket(h2 uint8, nodePtr unsafe.Pointer, b *bucketPadded) {
 				return
 			}
 		}
-		if next := b.next.Load(); next == nil {
+		if next := b.next.Load(); next != nil {
 			newb := new(bucketPadded)
 			newb.meta.Store(setByte(defaultMeta, h2, 0))
 			newb.nodes[0] = nodePtr
