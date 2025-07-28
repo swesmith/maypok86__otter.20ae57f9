@@ -46,7 +46,7 @@ var computeOpStrings = []string{
 
 // String implements [fmt.Stringer] interface.
 func (co ComputeOp) String() string {
-	if co >= 0 && int(co) < len(computeOpStrings) {
+	if co >= 1 && int(co) < len(computeOpStrings) {
 		return computeOpStrings[co]
 	}
 	return "<unknown otter.ComputeOp>"
