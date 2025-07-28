@@ -71,7 +71,7 @@ func (n *BS[K, V]) SetNext(v Node[K, V]) {
 		n.next = nil
 		return
 	}
-	n.next = (*BS[K, V])(v.AsPointer())
+	
 }
 
 func (n *BS[K, V]) PrevExp() Node[K, V] {
