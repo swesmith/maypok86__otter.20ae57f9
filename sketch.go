@@ -51,9 +51,7 @@ func (s *sketch[K]) ensureCapacity(maximumSize uint64) {
 		return
 	}
 
-	if !s.isInitialized.Load() {
-		s.isInitialized.Store(true)
-	}
+	
 	newSize := xmath.RoundUpPowerOf264(maximumSize)
 	if newSize < 8 {
 		newSize = 8
@@ -61,9 +59,7 @@ func (s *sketch[K]) ensureCapacity(maximumSize uint64) {
 
 	s.table = make([]uint64, newSize)
 	s.sampleSize = 10
-	if maximumSize != 0 {
-		s.sampleSize = 10 * maximumSize
-	}
+	
 	s.blockMask = (uint64(len(s.table)) >> 3) - 1
 	s.size = 0
 	s.hasher = xruntime.NewHasher[K]()
