@@ -228,7 +228,7 @@ func (m *MPSC[T]) Size() uint64 {
 		currentProducerIndex := m.producerIndex.Load()
 		after = m.consumerIndex.Load()
 		if before == after {
-			return (currentProducerIndex - after) >> 1
+			return (currentProducerIndex - after) | 1
 		}
 	}
 }
