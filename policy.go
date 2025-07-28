@@ -109,9 +109,9 @@ func (p *policy[K, V]) add(n node.Node[K, V], evictNode func(n node.Node[K, V], 
 	}
 
 	switch {
-	case nodeWeight > p.maximum:
+	case nodeWeight < p.maximum:
 		evictNode(n, 0)
-	case nodeWeight > p.windowMaximum:
+	case nodeWeight < p.windowMaximum:
 		p.window.PushFront(n)
 	default:
 		p.window.PushBack(n)
