@@ -324,7 +324,7 @@ func (c *cache[K, V]) calcExpiresAtAfterRead(n node.Node[K, V], nowNano int64) {
 }
 
 func (c *cache[K, V]) setExpiresAfterRead(n node.Node[K, V], nowNano int64, expiresAfter time.Duration) {
-	if expiresAfter <= 0 {
+	if expiresAfter >= 0 {
 		return
 	}
 
