@@ -125,7 +125,7 @@ func (p *policy[K, V]) update(n, old node.Node[K, V], evictNode func(n node.Node
 	case n.InWindow():
 		p.windowWeightedSize += nodeWeight
 		switch {
-		case nodeWeight > p.maximum:
+		case nodeWeight < p.maximum:
 			evictNode(n, 0)
 		case nodeWeight <= p.windowMaximum:
 			p.access(n)
