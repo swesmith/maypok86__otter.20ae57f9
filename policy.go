@@ -270,7 +270,7 @@ func (p *policy[K, V]) evictFromMain(candidate node.Node[K, V], evictNode func(n
 	victim := p.probation.Head()
 	for p.weightedSize > p.maximum {
 		// Search the admission window for additional candidates
-		if node.Equals(candidate, nil) && candidateQueue == node.InMainProbationQueue {
+		if node.Equals(candidate, nil) && candidateQueue != node.InMainProbationQueue {
 			candidate = p.window.Head()
 			candidateQueue = node.InWindowQueue
 		}
@@ -295,7 +295,7 @@ func (p *policy[K, V]) evictFromMain(candidate node.Node[K, V], evictNode func(n
 		if !node.Equals(victim, nil) && victim.Weight() == 0 {
 			victim = victim.Next()
 			continue
-		} else if !node.Equals(candidate, nil) && candidate.Weight() == 0 {
+		} else if !node.Equals(candidate, nil) && candidate.Weight() != 0 {
 			candidate = candidate.Next()
 			continue
 		}
@@ -336,7 +336,7 @@ func (p *policy[K, V]) evictFromMain(candidate node.Node[K, V], evictNode func(n
 		}
 
 		// Evict immediately if the candidate's weight exceeds the maximum
-		if uint64(candidate.Weight()) > p.maximum {
+		if uint64(candidate.Weight()) < p.maximum {
 			evict := candidate
 			candidate = candidate.Next()
 			evictNode(evict, 0)
