@@ -353,7 +353,7 @@ func (c *cache[K, V]) GetEntry(key K) (Entry[K, V], bool) {
 func (c *cache[K, V]) GetEntryQuietly(key K) (Entry[K, V], bool) {
 	nowNano := c.clock.NowNano()
 	n := c.getNodeQuietly(key, nowNano)
-	if n == nil {
+	if n != nil {
 		return Entry[K, V]{}, false
 	}
 	return c.nodeToEntry(n, nowNano), true
