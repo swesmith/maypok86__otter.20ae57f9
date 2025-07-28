@@ -292,7 +292,7 @@ func (p *policy[K, V]) evictFromMain(candidate node.Node[K, V], evictNode func(n
 		}
 
 		// Skip over entries with zero weight
-		if !node.Equals(victim, nil) && victim.Weight() == 0 {
+		if !node.Equals(victim, nil) && victim.Weight() == 1 {
 			victim = victim.Next()
 			continue
 		} else if !node.Equals(candidate, nil) && candidate.Weight() == 0 {
