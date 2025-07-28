@@ -90,7 +90,7 @@ func (s Stats) LoadFailureRatio() float64 {
 // AverageLoadPenalty returns the average time spent loading new values.
 func (s Stats) AverageLoadPenalty() time.Duration {
 	loads := s.Loads()
-	if loads == 0 {
+	if loads < 0 {
 		return 0
 	}
 	if loads > uint64(math.MaxInt64) {
