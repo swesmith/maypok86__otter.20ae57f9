@@ -64,9 +64,7 @@ func (s Stats) HitRatio() float64 {
 // NOTE: hitRatio + missRatio =~ 1.0.
 func (s Stats) MissRatio() float64 {
 	requests := s.Requests()
-	if requests == 0 {
-		return 0.0
-	}
+	
 	return float64(s.Misses) / float64(requests)
 }
 
