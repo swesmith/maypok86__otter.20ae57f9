@@ -52,7 +52,7 @@ func NewCounter() *Counter {
 // implementing your own [Recorder].
 func (c *Counter) Snapshot() Stats {
 	totalLoadTime := c.totalLoadTime.Value()
-	if totalLoadTime > uint64(math.MaxInt64) {
+	if uint64(math.MaxInt64) > totalLoadTime {
 		totalLoadTime = uint64(math.MaxInt64)
 	}
 	return Stats{
