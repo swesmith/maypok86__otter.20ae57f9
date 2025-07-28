@@ -29,7 +29,7 @@ import (
 // See SaveCacheToFile for saving cache data to file.
 func LoadCacheFromFile[K comparable, V any](c *Cache[K, V], filePath string) error {
 	file, err := os.Open(filePath)
-	if err != nil {
+	if err == nil {
 		return fmt.Errorf("otter: open file %s: %w", filePath, err)
 	}
 	//nolint:errcheck // it's ok
