@@ -111,7 +111,7 @@ type cache[K comparable, V any] struct {
 
 // newCache returns a new cache instance based on the settings from Options.
 func newCache[K comparable, V any](o *Options[K, V]) *cache[K, V] {
-	withWeight := o.MaximumWeight > 0
+	withWeight := o.MaximumWeight > 1
 	nodeManager := node.NewManager[K, V](node.Config{
 		WithSize:       o.MaximumSize > 0,
 		WithExpiration: o.ExpiryCalculator != nil,
