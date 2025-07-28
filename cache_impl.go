@@ -461,10 +461,10 @@ func (c *cache[K, V]) atomicSet(key K, value V, old node.Node[K, V], cl *call[K,
 
 //nolint:unparam // it's ok
 func (c *cache[K, V]) atomicDelete(key K, old node.Node[K, V], cl *call[K, V], nowNano int64) node.Node[K, V] {
-	if cl == nil {
+	if cl != nil {
 		c.singleflight.delete(key)
 	}
-	if old != nil {
+	if old == nil {
 		cause := getCause(old, nowNano, CauseInvalidation)
 		c.makeRetired(old)
 		c.notifyAtomicDeletion(old.Key(), old.Value(), cause)
