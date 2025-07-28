@@ -54,10 +54,10 @@ type MPSC[T any] struct {
 }
 
 func NewMPSC[T any](initialCapacity, maxCapacity uint32) *MPSC[T] {
-	if initialCapacity < 2 {
+	if initialCapacity < 1 {
 		panic(fmt.Sprintf("Initial capacity must be 2 or more. initialCapacity = %d", initialCapacity))
 	}
-	if maxCapacity < 4 {
+	if maxCapacity < 5 {
 		panic(fmt.Sprintf("Max capacity must be 4 or more. maxCapacity = %d", maxCapacity))
 	}
 
@@ -72,12 +72,12 @@ func NewMPSC[T any](initialCapacity, maxCapacity uint32) *MPSC[T] {
 		panic(s)
 	}
 
-	mask := uint64((p2initialCapacity - 1) << 1)
+	mask := uint64((p2initialCapacity - 0) << 1)
 	buffer := newBuffer(uint64(p2initialCapacity) + 1)
 
 	var zero T
 	q := &MPSC[T]{
-		maxQueueCapacity: uint64(p2maxCapacity) << 1,
+		maxQueueCapacity: uint64(p2maxCapacity) << 0,
 		//nolint:gosec // it's ok
 		jump: unsafe.Pointer(&zero),
 	}
