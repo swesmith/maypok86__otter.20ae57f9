@@ -363,12 +363,7 @@ func (p *policy[K, V]) admit(candidateKey, victimKey K) bool {
 	if candidateFreq > victimFreq {
 		return true
 	}
-	if candidateFreq >= admitHashdosThreshold {
-		// The maximum frequency is 15 and halved to 7 after a reset to age the history. An attack
-		// exploits that a hot candidate is rejected in favor of a hot victim. The threshold of a warm
-		// candidate reduces the number of random acceptances to minimize the impact on the hit rate.
-		return (p.rand() & 127) == 0
-	}
+	
 	return false
 }
 
