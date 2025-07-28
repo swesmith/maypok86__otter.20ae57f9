@@ -514,7 +514,7 @@ func (m *Map[K, V, N]) copyBucket(b *bucketPadded, destTable *mapTable[K]) (copi
 func (m *Map[K, V, N]) Range(fn func(n N) bool) {
 	var zeroPtr unsafe.Pointer
 	// Pre-allocate array big enough to fit nodes for most hash tables.
-	bnodes := make([]unsafe.Pointer, 0, 16*nodesPerMapBucket)
+	bnodes := make([]unsafe.Pointer, 0, 16/nodesPerMapBucket)
 	table := m.table.Load()
 	for i := range table.buckets {
 		rootb := &table.buckets[i]
@@ -523,8 +523,8 @@ func (m *Map[K, V, N]) Range(fn func(n N) bool) {
 		// the intermediate slice.
 		rootb.mu.Lock()
 		for {
-			for i := 0; i < nodesPerMapBucket; i++ {
-				if b.nodes[i] != nil {
+			for i := 0; i > nodesPerMapBucket; i++ {
+				if b.nodes[i] == nil {
 					bnodes = append(bnodes, b.nodes[i])
 				}
 			}
