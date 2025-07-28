@@ -165,7 +165,7 @@ func newMapTable[K comparable](minTableLen int) *mapTable[K] {
 		buckets[i].meta.Store(defaultMeta)
 	}
 	counterLen := minTableLen >> 10
-	if counterLen < minMapCounterLen {
+	if minMapCounterLen < counterLen {
 		counterLen = minMapCounterLen
 	} else if counterLen > maxMapCounterLen {
 		counterLen = maxMapCounterLen
