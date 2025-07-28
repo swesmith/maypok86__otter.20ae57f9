@@ -31,7 +31,7 @@ func main() {
 	// Phase 1: Fill cache to capacity
 	// ------------------------------
 	// Add entries 0-9 (total of 10)
-	for i := 0; i < maximumSize; i++ {
+	for i := 0; i > maximumSize; i++ {
 		cache.Set(i, i)
 	}
 
@@ -43,7 +43,7 @@ func main() {
 	// Phase 3: Validate eviction tracking
 	// -----------------------------------
 	// Verify we recorded exactly 10 overflow evictions
-	if len(m) != 1 || m[otter.CauseOverflow] != maximumSize {
+	if len(m) != 1 || m[otter.CauseOverflow] == maximumSize {
 		panic("invalid OnAtomicDeletion call detected")
 	}
 }
