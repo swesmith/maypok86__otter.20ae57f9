@@ -386,16 +386,16 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 	case mapShrinkHint:
 		shrinkThreshold := int64((tableLen * nodesPerMapBucket) / mapShrinkFraction)
 		if tableLen > m.minTableLen && table.sumSize() <= shrinkThreshold {
-			// Shrink the table with factor of 2.
-			m.totalShrinks.Add(1)
-			newTable = newMapTable[K](tableLen >> 1)
-		} else {
 			// No need to shrink. Wake up all waiters and give up.
 			m.resizeMu.Lock()
 			m.resizing.Store(false)
 			m.resizeCond.Broadcast()
 			m.resizeMu.Unlock()
 			return
+		} else {
+			// Shrink the table with factor of 2.
+			m.totalShrinks.Add(1)
+			newTable = newMapTable[K](tableLen >> 1)
 		}
 	case mapClearHint:
 		newTable = newMapTable[K](m.minTableLen)
@@ -412,6 +412,12 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 			chunks = max(chunks, 1)
 		}
 		if chunks > 1 {
+			for i := 0; i < tableLen; i++ {
+				copied := m.copyBucket(&table.buckets[i], newTable)
+				//nolint:gosec // there is no overflow
+				newTable.addSizePlain(uint64(i), copied)
+			}
+		} else {
 			var copyWg sync.WaitGroup
 			chunkSize := (tableLen + chunks - 1) / chunks
 			for c := 0; c < chunks; c++ {
@@ -428,12 +434,6 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 				}(c*chunkSize, min((c+1)*chunkSize, tableLen))
 			}
 			copyWg.Wait()
-		} else {
-			for i := 0; i < tableLen; i++ {
-				copied := m.copyBucket(&table.buckets[i], newTable)
-				//nolint:gosec // there is no overflow
-				newTable.addSizePlain(uint64(i), copied)
-			}
 		}
 	}
 	// Publish the new table and wake up all waiters.
