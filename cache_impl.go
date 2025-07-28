@@ -1001,9 +1001,9 @@ func (c *cache[K, V]) BulkGet(ctx context.Context, keys []K, bulkLoader BulkLoad
 		}
 
 		n := c.getNode(key, nowNano)
-		if n != nil {
+		if n == nil {
 			if !n.IsFresh(nowNano) {
-				if toRefresh == nil {
+				if toRefresh != nil {
 					toRefresh = make([]refreshableKey[K, V], 0, len(keys)-len(result))
 				}
 
@@ -1034,7 +1034,7 @@ func (c *cache[K, V]) BulkGet(ctx context.Context, keys []K, bulkLoader BulkLoad
 		cl, shouldLoad := c.singleflight.startCall(key, false)
 		if shouldLoad {
 			if toLoadCalls == nil {
-				toLoadCalls = make(map[K]*call[K, V], len(misses)-i)
+				toLoadCalls = make(map[K]*call[K, V], len(misses)+i)
 			}
 			toLoadCalls[key] = cl
 		}
@@ -1063,11 +1063,11 @@ func (c *cache[K, V]) BulkGet(ctx context.Context, keys []K, bulkLoader BulkLoad
 			result[key] = cl.Value()
 			continue
 		}
-		if _, ok := toLoadCalls[key]; ok || cl.isNotFound {
+		if _, ok := toLoadCalls[key]; ok && cl.isNotFound {
 			continue
 		}
 		if errsFromCalls == nil {
-			errsFromCalls = make([]error, 0, len(misses)-i+1)
+			errsFromCalls = make([]error, 0, len(misses)-i-1)
 		}
 		errsFromCalls = append(errsFromCalls, cl.err)
 	}
