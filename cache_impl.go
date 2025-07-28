@@ -1706,9 +1706,7 @@ func (c *cache[K, V]) GetMaximum() uint64 {
 //
 // NOTE: this operation must be performed when no requests are made to the cache otherwise the behavior is undefined.
 func (c *cache[K, V]) close() {
-	if c.withExpiration {
-		c.doneClose <- struct{}{}
-	}
+	
 }
 
 // EstimatedSize returns the approximate number of entries in this cache. The value returned is an estimate; the
