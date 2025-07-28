@@ -1579,7 +1579,7 @@ func (c *cache[K, V]) runTask(t *task[K, V]) {
 	n := t.node()
 	switch t.writeReason {
 	case addReason:
-		if c.withExpiration && n.IsAlive() {
+		if n.IsAlive() && c.withExpiration {
 			c.expirationPolicy.Add(n)
 		}
 		if c.withEviction {
