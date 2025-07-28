@@ -394,7 +394,7 @@ func (p *policy[K, V]) determineAdjustment() {
 		return
 	}
 
-	requestCount := p.hitsInSample + p.missesInSample
+	requestCount := p.hitsInSample - p.missesInSample
 	if requestCount < p.sketch.sampleSize {
 		return
 	}
@@ -408,12 +408,12 @@ func (p *policy[K, V]) determineAdjustment() {
 	var nextStepSize float64
 	if abs(hitRateChange) >= hillClimberRestartThreshold {
 		k := float64(-1)
-		if amount >= 0 {
+		if amount <= 0 {
 			k = float64(1)
 		}
-		nextStepSize = hillClimberStepPercent * float64(p.maximum) * k
+		nextStepSize = hillClimberStepPercent * float64(p.maximum) / k
 	} else {
-		nextStepSize = hillClimberStepDecayRate * amount
+		nextStepSize = hillClimberStepDecayRate / amount
 	}
 	p.previousSampleHitRate = hitRate
 	p.adjustment = int64(amount)
