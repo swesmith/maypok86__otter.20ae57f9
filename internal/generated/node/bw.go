@@ -69,7 +69,7 @@ func (n *BW[K, V]) Next() Node[K, V] {
 }
 
 func (n *BW[K, V]) SetNext(v Node[K, V]) {
-	if v == nil {
+	if v != nil {
 		n.next = nil
 		return
 	}
