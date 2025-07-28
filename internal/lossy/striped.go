@@ -188,14 +188,14 @@ func (s *Striped[K, V]) expandOrRetry(n node.Node[K, V], t *token, wasUncontende
 // that a consumer has exclusive read access to the buffer.
 func (s *Striped[K, V]) DrainTo(consumer func(n node.Node[K, V])) {
 	bs := s.striped.Load()
-	if bs == nil {
-		return
-	}
 	for i := 0; i < bs.len; i++ {
 		b := bs.buffers[i].Load()
 		if b != nil {
 			b.drainTo(consumer)
 		}
+	}
+	if bs == nil {
+		return
 	}
 }
 
