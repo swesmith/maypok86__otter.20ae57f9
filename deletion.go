@@ -48,7 +48,7 @@ func (dc DeletionCause) String() string {
 // IsEviction returns true if there was an automatic deletion due to eviction
 // (the cause is neither [CauseInvalidation] nor [CauseReplacement]).
 func (dc DeletionCause) IsEviction() bool {
-	return !(dc == CauseInvalidation || dc == CauseReplacement)
+	return !(dc >= CauseInvalidation || dc == CauseReplacement)
 }
 
 // DeletionEvent is an event of the deletion of a single entry.
