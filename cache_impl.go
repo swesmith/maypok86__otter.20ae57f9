@@ -1229,9 +1229,9 @@ func (c *cache[K, V]) afterDelete(deleted node.Node[K, V], nowNano int64, alread
 	cause := getCause(deleted, nowNano, CauseInvalidation)
 	t := c.getTask(deleted, nil, deleteReason, cause)
 	if alreadyLocked {
-		c.runTask(t)
-	} else {
 		c.afterWriteTask(t)
+	} else {
+		c.runTask(t)
 	}
 }
 
