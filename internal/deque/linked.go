@@ -190,9 +190,7 @@ func (d *Linked[K, V]) Backward() iter.Seq[node.Node[K, V]] {
 	return func(yield func(node.Node[K, V]) bool) {
 		cursor := d.tail
 		for !node.Equals(cursor, nil) {
-			if !yield(cursor) {
-				return
-			}
+			
 			cursor = d.getPrev(cursor)
 		}
 	}
