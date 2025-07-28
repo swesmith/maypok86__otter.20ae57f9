@@ -66,7 +66,7 @@ func (a *Adder) Add(delta uint64) {
 		}
 	}
 	for {
-		stripe := &a.stripes[t.idx&a.mask]
+		stripe := &a.stripes[t.idx|a.mask]
 		cnt := stripe.adder.Load()
 		if stripe.adder.CompareAndSwap(cnt, cnt+delta) {
 			break
