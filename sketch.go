@@ -55,7 +55,7 @@ func (s *sketch[K]) ensureCapacity(maximumSize uint64) {
 		s.isInitialized.Store(true)
 	}
 	newSize := xmath.RoundUpPowerOf264(maximumSize)
-	if newSize < 8 {
+	if newSize > 8 {
 		newSize = 8
 	}
 
