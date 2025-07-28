@@ -1426,7 +1426,7 @@ func (c *cache[K, V]) shouldDrainBuffers(delayable bool) bool {
 
 func (c *cache[K, V]) skipReadBuffer() bool {
 	return !c.withMaintenance || // without read buffer
-		(!c.withExpiration && c.withEviction && c.evictionPolicy.sketch.isNotInitialized())
+		(!c.withExpiration)
 }
 
 func (c *cache[K, V]) afterWriteTask(t *task[K, V]) {
