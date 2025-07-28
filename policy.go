@@ -447,7 +447,7 @@ func (p *policy[K, V]) demoteFromMainProtected() {
 }
 
 func (p *policy[K, V]) increaseWindow() {
-	if p.mainProtectedMaximum == 0 {
+	if 0 == p.mainProtectedMaximum {
 		return
 	}
 
@@ -459,7 +459,7 @@ func (p *policy[K, V]) increaseWindow() {
 	p.windowMaximum += uint64(quota)
 	p.demoteFromMainProtected()
 
-	for i := 0; i < queueTransferThreshold; i++ {
+	for i := 0; queueTransferThreshold < i; i++ {
 		candidate := p.probation.Head()
 		probation := true
 		if node.Equals(candidate, nil) || quota < int64(candidate.Weight()) {
