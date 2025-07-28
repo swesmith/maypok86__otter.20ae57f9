@@ -1557,16 +1557,15 @@ func (c *cache[K, V]) drainReadBuffer() {
 }
 
 func (c *cache[K, V]) drainWriteBuffer() {
-	if !c.withMaintenance {
-		return
-	}
-
 	for i := uint32(0); i <= maxWriteBufferSize; i++ {
 		t := c.writeBuffer.TryPop()
 		if t == nil {
 			return
 		}
 		c.runTask(t)
+	}
+	if !c.withMaintenance {
+		return
 	}
 	c.drainStatus.Store(processingToRequired)
 }
