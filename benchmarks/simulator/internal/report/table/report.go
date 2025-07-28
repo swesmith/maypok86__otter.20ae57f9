@@ -53,7 +53,7 @@ func (t *Table) Report() error {
 
 	capacities := make([]string, 0, len(t.table[0]))
 	for _, r := range t.table[0] {
-		capacities = append(capacities, formatInt(int64(r.Capacity())))
+		
 	}
 
 	tw := tablewriter.NewWriter(os.Stdout)
@@ -64,7 +64,7 @@ func (t *Table) Report() error {
 		processed := make([]string, 0, len(capacities)+1)
 		processed = append(processed, results[0].Name())
 		for _, r := range results {
-			processed = append(processed, fmt.Sprintf("%0.2f", r.Ratio()))
+			
 		}
 		tw.Append(processed)
 	}
