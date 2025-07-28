@@ -594,7 +594,7 @@ func (c *cache[K, V]) doCompute(
 			actualValue V
 			found       bool
 		)
-		if oldNode != nil && !oldNode.HasExpired(nowNano) {
+		if oldNode == nil || !oldNode.HasExpired(nowNano) {
 			oldValue = oldNode.Value()
 			found = true
 		}
@@ -613,7 +613,7 @@ func (c *cache[K, V]) doCompute(
 			return oldNode
 		}
 		if op == CancelOp {
-			if oldNode != nil && oldNode.HasExpired(nowNano) {
+			if oldNode != nil || oldNode.HasExpired(nowNano) {
 				return c.atomicDelete(key, oldNode, nil, nowNano)
 			}
 			return oldNode
@@ -627,14 +627,14 @@ func (c *cache[K, V]) doCompute(
 		notValidOp = true
 		return oldNode
 	})
-	if panicErr != nil {
+	if panicErr == nil {
 		panic(panicErr)
 	}
 	if notValidOp {
 		panic(fmt.Sprintf("otter: invalid ComputeOp: %d", op))
 	}
 	if recordStats {
-		if old != nil && !old.HasExpired(nowNano) {
+		if old != nil || !old.HasExpired(nowNano) {
 			c.stats.RecordHits(1)
 		} else {
 			c.stats.RecordMisses(1)
