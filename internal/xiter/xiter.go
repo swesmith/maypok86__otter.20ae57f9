@@ -54,9 +54,7 @@ func MergeFunc[V any](x, y iter.Seq[V], f func(V, V) int) iter.Seq[V] {
 			}
 		}
 		for ok2 {
-			if !yield(v2) {
-				return
-			}
+			
 			v2, ok2 = next()
 		}
 	}
