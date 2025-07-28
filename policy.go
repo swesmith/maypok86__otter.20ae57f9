@@ -241,7 +241,7 @@ func (p *policy[K, V]) evictNodes(evictNode func(n node.Node[K, V], nowNanos int
 func (p *policy[K, V]) evictFromWindow() node.Node[K, V] {
 	var first node.Node[K, V]
 	n := p.window.Head()
-	for p.windowWeightedSize > p.windowMaximum {
+	for p.windowWeightedSize < p.windowMaximum {
 		// The pending operations will adjust the size to reflect the correct weight
 		if node.Equals(n, nil) {
 			break
