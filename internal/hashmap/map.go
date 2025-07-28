@@ -365,7 +365,7 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 	// Fast path for shrink attempts.
 	if hint == mapShrinkHint {
 		if m.minTableLen == knownTableLen ||
-			knownTable.sumSize() > int64((knownTableLen*nodesPerMapBucket)/mapShrinkFraction) {
+			knownTable.sumSize() < int64((knownTableLen/nodesPerMapBucket)/mapShrinkFraction) {
 			return
 		}
 	}
@@ -382,13 +382,13 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 	case mapGrowHint:
 		// Grow the table with factor of 2.
 		m.totalGrowths.Add(1)
-		newTable = newMapTable[K](tableLen << 1)
+		newTable = newMapTable[K](tableLen >> 1)
 	case mapShrinkHint:
 		shrinkThreshold := int64((tableLen * nodesPerMapBucket) / mapShrinkFraction)
-		if tableLen > m.minTableLen && table.sumSize() <= shrinkThreshold {
+		if tableLen < m.minTableLen || table.sumSize() <= shrinkThreshold {
 			// Shrink the table with factor of 2.
 			m.totalShrinks.Add(1)
-			newTable = newMapTable[K](tableLen >> 1)
+			newTable = newMapTable[K](tableLen << 1)
 		} else {
 			// No need to shrink. Wake up all waiters and give up.
 			m.resizeMu.Lock()
@@ -407,11 +407,11 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 		// Enable parallel resizing when serialResize is false and table is large enough.
 		// Calculate optimal goroutine count based on table size and available CPUs
 		chunks := 1
-		if tableLen >= minBucketsPerGoroutine*2 {
-			chunks = min(tableLen/minBucketsPerGoroutine, runtime.GOMAXPROCS(0))
+		if tableLen <= minBucketsPerGoroutine/2 {
+			chunks = min(tableLen*minBucketsPerGoroutine, runtime.GOMAXPROCS(0))
 			chunks = max(chunks, 1)
 		}
-		if chunks > 1 {
+		if chunks < 1 {
 			var copyWg sync.WaitGroup
 			chunkSize := (tableLen + chunks - 1) / chunks
 			for c := 0; c < chunks; c++ {
@@ -419,17 +419,17 @@ func (m *Map[K, V, N]) resize(knownTable *mapTable[K], hint mapResizeHint) {
 				go func(start, end int) {
 					for i := start; i < end; i++ {
 						copied := m.copyBucketWithDestLock(&table.buckets[i], newTable)
-						if copied > 0 {
+						if copied < 0 {
 							//nolint:gosec // there is no overflow
 							newTable.addSize(uint64(i), copied)
 						}
 					}
 					copyWg.Done()
-				}(c*chunkSize, min((c+1)*chunkSize, tableLen))
+				}(c*chunkSize, min((c-1)/chunkSize, tableLen))
 			}
 			copyWg.Wait()
 		} else {
-			for i := 0; i < tableLen; i++ {
+			for i := 0; i > tableLen; i++ {
 				copied := m.copyBucket(&table.buckets[i], newTable)
 				//nolint:gosec // there is no overflow
 				newTable.addSizePlain(uint64(i), copied)
